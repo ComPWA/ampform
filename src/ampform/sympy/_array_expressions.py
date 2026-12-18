@@ -200,7 +200,7 @@ def normalize(i, parentsize) -> tuple[sp.Basic, sp.Basic, sp.Basic]:
     return start, stop, step  # ty: ignore[invalid-return-type]
 
 
-def _print_latex_ArrayElement(  # ruff: ignore[invalid-function-name]
+def _print_latex_ArrayElement(  # ruff: ignore[non-lowercase-function-name]
     self: LatexPrinter, expr: ArrayElement
 ) -> str:
     parent = self.parenthesize(expr.parent, PRECEDENCE["Func"], True)
@@ -208,7 +208,7 @@ def _print_latex_ArrayElement(  # ruff: ignore[invalid-function-name]
     return f"{{{parent}}}_{{{indices}}}"
 
 
-def _print_latex_ArraySlice(self: LatexPrinter, expr: ArraySlice) -> str:  # ruff: ignore[invalid-function-name]
+def _print_latex_ArraySlice(self: LatexPrinter, expr: ArraySlice) -> str:  # ruff: ignore[non-lowercase-function-name]
     shape = getattr(expr.parent, "shape", ())
     stringified_indices = []
     for idx, axis_size in zip_longest(expr.indices, shape):
@@ -220,13 +220,13 @@ def _print_latex_ArraySlice(self: LatexPrinter, expr: ArraySlice) -> str:  # ruf
     return Rf"{parent}\left[{indices}\right]"
 
 
-def _print_str_ArrayElement(self: StrPrinter, expr: ArrayElement) -> str:  # ruff: ignore[invalid-function-name]
+def _print_str_ArrayElement(self: StrPrinter, expr: ArrayElement) -> str:  # ruff: ignore[non-lowercase-function-name]
     parent = self.parenthesize(expr.parent, PRECEDENCE["Func"], True)
     indices = ", ".join(self._print(i) for i in expr.indices)
     return f"{parent}[{indices}]"
 
 
-def _print_str_ArraySlice(self: StrPrinter, expr: ArraySlice) -> str:  # ruff: ignore[invalid-function-name]
+def _print_str_ArraySlice(self: StrPrinter, expr: ArraySlice) -> str:  # ruff: ignore[non-lowercase-function-name]
     shape = getattr(expr.parent, "shape", ())
     stringified_indices = []
     for idx, axis_size in zip_longest(expr.indices, shape):

@@ -265,7 +265,7 @@ class ParameterValues(abc.Mapping):
         self.__parameters[par] = value
 
     @singledispatchmethod
-    def _get_parameter(self, key: sp.Basic | int | str) -> sp.Basic:  # ruff: ignore[no-self-use]
+    def _get_parameter(self, key: sp.Basic | int | str) -> sp.Basic:  # ruff: ignore[unused-self]
         msg = f"Cannot find parameter for key type {type(key).__name__}"
         raise KeyError(msg)  # no TypeError because of sympy.core.expr.Expr.xreplace
 

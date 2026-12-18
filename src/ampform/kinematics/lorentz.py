@@ -197,7 +197,7 @@ class MinkowskiMetric(NumPyPrintable):
     momentum: sp.Basic
     _latex_repr_ = R"\boldsymbol{\eta}"
 
-    def as_explicit(self) -> sp.MutableDenseMatrix:  # ruff: ignore[no-self-use]
+    def as_explicit(self) -> sp.MutableDenseMatrix:  # ruff: ignore[unused-self]
         return sp.Matrix([
             [1, 0, 0, 0],
             [0, -1, 0, 0],
