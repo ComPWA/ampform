@@ -56,7 +56,7 @@ viz = ["graphviz"]
 
 [dependency-groups]
 dev = [
-    "ruff",
+    "ruff>=0.17.7",
     "ty",
     { include-group = "doc" },
     { include-group = "jupyter" },
@@ -449,29 +449,29 @@ ignore = [
     "FBT00",
     "PTH",
     "any-type",
-    "if-else-block-instead-of-if-exp",
-    "incorrect-blank-line-before-class",
+    "docstring-section-name-without-colon",
+    "if-else-assignment-to-same-variable",
+    "incorrect-blank-line-before-class-docstring",
     "line-too-long",
     "logging-f-string",
+    "manual-path-read",
+    "manual-path-write",
     "missing-copyright-notice",
-    "missing-dashed-underline-after-section",
-    "missing-section-name-colon",
+    "missing-docstring-section-underline",
     "missing-trailing-comma",
-    "multi-line-summary-second-line",
+    "multiline-docstring-summary-on-first-line",
     "non-empty-init-module",
     "pytest-fixture-incorrect-parentheses-style",
-    "read-whole-file",
-    "redefined-loop-name",
+    "redefined-for-or-with-target",
     "reimplemented-starmap",
     "single-line-implicit-string-concatenation",
-    "too-many-arguments",
+    "too-many-parameters",
     "undocumented-magic-method",
     "undocumented-public-class",
     "undocumented-public-function",
     "undocumented-public-init",
     "undocumented-public-method",
     "unspecified-encoding",
-    "write-whole-file",
 ]
 select = ["ALL"]
 task-tags = ["cspell"]
@@ -542,13 +542,13 @@ extend-ignore-names = ["describe_*"]
     "D",
     "T20",
     "assert",
-    "boolean-type-hint-positional-argument",
+    "boolean-annotated-positional-parameter",
     "float-equality-comparison",
     "implicit-namespace-package",
     "import-private-name",
     "magic-value-comparison",
-    "no-self-use",
     "private-member-access",
+    "unused-self",
 ]
 "docs/*" = [
     "assert",
@@ -577,20 +577,20 @@ extend-ignore-names = ["describe_*"]
     "D",
     "T20",
     "assert",
-    "boolean-type-hint-positional-argument",
+    "boolean-annotated-positional-parameter",
     "complex-structure",
     "float-equality-comparison",
     "implicit-namespace-package",
     "import-private-name",
     "magic-value-comparison",
-    "no-self-use",
     "private-member-access",
     "suspicious-pickle-import",
     "suspicious-pickle-usage",
     "too-many-locals",
-    "too-many-positional-arguments",
+    "too-many-positional-parameters",
     "too-many-statements",
     "unnecessary-collection-call",
+    "unused-self",
 ]
 
 [tool.ruff.lint.pydocstyle]
@@ -626,7 +626,7 @@ key-empty = "off"
 
 [[tool.tombi.schemas]]
 root = "tool.compwa.policy"
-path = "https://raw.githubusercontent.com/ComPWA/policy/0.10.10/compwa-policy.schema.json"
+path = "https://raw.githubusercontent.com/ComPWA/policy/0.10.11/compwa-policy.schema.json"
 include = ["pyproject.toml"]
 
 [[tool.ty.overrides]]
