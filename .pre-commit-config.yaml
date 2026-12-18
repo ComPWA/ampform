@@ -16,7 +16,7 @@ repos:
       - id: check-useless-excludes
 
   - repo: https://github.com/ComPWA/policy
-    rev: 0.10.11
+    rev: 0.10.12
     hooks:
       - id: check-dev-files
 
