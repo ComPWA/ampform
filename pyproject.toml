@@ -539,8 +539,8 @@ extend-ignore-names = ["describe_*"]
     "possibly-missing-f-string-prefix"
 ]
 "**/docs/dynamics.ipynb" = [
+    "possibly-missing-f-string-prefix",
     "reimplemented-operator",
-    "possibly-missing-f-string-prefix"
 ]
 "benchmarks/*" = [
     "D",
@@ -565,9 +565,9 @@ extend-ignore-names = ["describe_*"]
     "suspicious-pickle-import",
 ]
 "docs/_extend_docstrings.py" = [
-    "mixed-case-variable-in-global-scope",
     "import-outside-top-level",
     "import-private-name",
+    "mixed-case-variable-in-global-scope",
 ]
 "docs/conf.py" = [
     "builtin-variable-shadowing",
