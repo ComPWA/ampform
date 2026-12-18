@@ -390,6 +390,7 @@ executor = { type = "simple" }
 
 [tool.pytest]
 addopts = [
+    "--benchmark-storage=benchmarks/.benchmarks",
     "--color=yes",
     "--doctest-continue-on-failure",
     "--doctest-modules",

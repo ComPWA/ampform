@@ -29,6 +29,7 @@ version.py
 .pytest_cache/
 .virtual_documents/
 __pycache__/
+benchmarks/.benchmarks/
 htmlcov/
 oryx-build-commands.txt
 prof/
