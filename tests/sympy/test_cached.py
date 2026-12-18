@@ -1,6 +1,7 @@
 # cspell:ignore pbarksigma
 from __future__ import annotations
 
+import inspect
 from typing import TYPE_CHECKING
 
 import pytest
@@ -123,3 +124,21 @@ def describe_sorted_frozendict():
         assert to_bytes(_sorted_frozendict(forward)) == to_bytes(
             _sorted_frozendict(backward)
         )
+
+
+def test_uncached_implementations():
+    """Run the wrapped functions directly, since CI may serve all calls from disk."""
+    x, y = sp.symbols("x y")
+    expr = sp.sin(x) ** 2 + sp.cos(x) ** 2 + sp.Derivative(x**2, x)
+    substitutions = frozendict({x: y})
+
+    undecorated = inspect.unwrap
+    assert undecorated(cached.doit)(expr) == expr.doit()
+    assert undecorated(cached.simplify)(expr) == expr.simplify()
+    assert undecorated(cached.trigsimp)(expr) == sp.trigsimp(expr)
+    assert undecorated(cached._subs_impl)(expr, substitutions) == expr.xreplace(
+        substitutions
+    )
+    assert undecorated(cached._xreplace_impl)(expr, substitutions) == expr.xreplace(
+        substitutions
+    )
