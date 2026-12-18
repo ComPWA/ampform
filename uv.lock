@@ -225,7 +225,7 @@ dev = [
     { name = "python-lsp-server" },
     { name = "qrules", specifier = ">=0.10.12" },
     { name = "quadax" },
-    { name = "ruff" },
+    { name = "ruff", specifier = ">=0.17.7" },
     { name = "sphinx" },
     { name = "sphinx-api-relink", specifier = ">=0.0.3" },
     { name = "sphinx-api-relink", specifier = ">=0.0.4" },
