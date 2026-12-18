@@ -169,16 +169,16 @@ class PoolSum(sp.Expr):
         args = sp.sympify((expression, *converted_indices))
         expr: PoolSum = sp.Expr.__new__(cls, *args, **hints)  # ty: ignore[not-iterable]
         if evaluate:
-            return expr.evaluate()  # ty: ignore[invalid-return-type]
+            return expr.evaluate()  # ty: ignore[invalid-explicit-return]
         return expr
 
     @property
     def expression(self) -> sp.Expr:
-        return self.args[0]  # ty: ignore[invalid-return-type]
+        return self.args[0]  # ty: ignore[invalid-explicit-return]
 
     @property
     def indices(self) -> list[tuple[sp.Symbol, tuple[sp.Float, ...]]]:
-        return self.args[1:]  # ty: ignore[invalid-return-type]
+        return self.args[1:]  # ty: ignore[invalid-explicit-return]
 
     @property
     def free_symbols(self) -> set[sp.Basic]:
@@ -304,7 +304,7 @@ def determine_indices(symbol: sp.Basic) -> list[int]:
     subscript = re.sub(r"[^0-9^\,]", "", subscript)
     subscript = f"[{subscript}]"
     try:
-        indices = eval(subscript)  # ruff: ignore[suspicious-eval-usage]
+        indices = eval(subscript)  # ruff: ignore[eval]
     except SyntaxError:
         return []
     return list(indices)

@@ -201,10 +201,10 @@ class HelicityModel:
         )
 
     def __collect_symbols(self) -> set[sp.Symbol]:
-        symbols = cast("set[sp.Symbol]", self.expression.free_symbols)
-        symbols |= set(self.kinematic_variables)
+        symbols: set[sp.Symbol] = cast("set[sp.Symbol]", self.expression.free_symbols)
+        symbols |= cast("set[sp.Symbol]", set(self.kinematic_variables))
         for expr in self.kinematic_variables.values():
-            symbols |= expr.free_symbols
+            symbols |= cast("set[sp.Symbol]", expr.free_symbols)
         return symbols
 
 
@@ -265,7 +265,7 @@ class ParameterValues(abc.Mapping):
         self.__parameters[par] = value
 
     @singledispatchmethod
-    def _get_parameter(self, key: sp.Basic | int | str) -> sp.Basic:  # ruff: ignore[no-self-use]
+    def _get_parameter(self, key: sp.Basic | int | str) -> sp.Basic:  # ruff: ignore[unused-self]
         msg = f"Cannot find parameter for key type {type(key).__name__}"
         raise KeyError(msg)  # no TypeError because of sympy.core.expr.Expr.xreplace
 

@@ -132,7 +132,7 @@ def improve_latex_rendering() -> None:
     .. version-added:: 0.14.2
     """
 
-    def _print_Indexed_latex(self, printer, *args) -> str:  # ruff: ignore[invalid-function-name]
+    def _print_Indexed_latex(self, printer, *args) -> str:  # ruff: ignore[non-lowercase-function-name]
         base = printer._print(self.base)
         indices = ", ".join(map(printer._print, self.indices))
         return f"{base}_{{{indices}}}"

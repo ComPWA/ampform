@@ -67,11 +67,11 @@ class ArrayElement(_ArrayExpr):
 
     @property
     def parent(self) -> sp.Expr:
-        return self._args[0]  # ty: ignore[invalid-return-type]
+        return self._args[0]  # ty: ignore[invalid-explicit-return]
 
     @property
     def indices(self) -> sp.Tuple:
-        return self._args[1]  # ty: ignore[invalid-return-type]
+        return self._args[1]  # ty: ignore[invalid-explicit-return]
 
 
 # required for lambdify
@@ -197,10 +197,10 @@ def normalize(i, parentsize) -> tuple[sp.Basic, sp.Basic, sp.Basic]:
             raise IndexError
 
     start, stop, step = tuple(none if i is None else i for i in (start, stop, step))
-    return start, stop, step  # ty: ignore[invalid-return-type]
+    return start, stop, step  # ty: ignore[invalid-explicit-return]
 
 
-def _print_latex_ArrayElement(  # ruff: ignore[invalid-function-name]
+def _print_latex_ArrayElement(  # ruff: ignore[non-lowercase-function-name]
     self: LatexPrinter, expr: ArrayElement
 ) -> str:
     parent = self.parenthesize(expr.parent, PRECEDENCE["Func"], True)
@@ -208,7 +208,7 @@ def _print_latex_ArrayElement(  # ruff: ignore[invalid-function-name]
     return f"{{{parent}}}_{{{indices}}}"
 
 
-def _print_latex_ArraySlice(self: LatexPrinter, expr: ArraySlice) -> str:  # ruff: ignore[invalid-function-name]
+def _print_latex_ArraySlice(self: LatexPrinter, expr: ArraySlice) -> str:  # ruff: ignore[non-lowercase-function-name]
     shape = getattr(expr.parent, "shape", ())
     stringified_indices = []
     for idx, axis_size in zip_longest(expr.indices, shape):
@@ -220,13 +220,13 @@ def _print_latex_ArraySlice(self: LatexPrinter, expr: ArraySlice) -> str:  # ruf
     return Rf"{parent}\left[{indices}\right]"
 
 
-def _print_str_ArrayElement(self: StrPrinter, expr: ArrayElement) -> str:  # ruff: ignore[invalid-function-name]
+def _print_str_ArrayElement(self: StrPrinter, expr: ArrayElement) -> str:  # ruff: ignore[non-lowercase-function-name]
     parent = self.parenthesize(expr.parent, PRECEDENCE["Func"], True)
     indices = ", ".join(self._print(i) for i in expr.indices)
     return f"{parent}[{indices}]"
 
 
-def _print_str_ArraySlice(self: StrPrinter, expr: ArraySlice) -> str:  # ruff: ignore[invalid-function-name]
+def _print_str_ArraySlice(self: StrPrinter, expr: ArraySlice) -> str:  # ruff: ignore[non-lowercase-function-name]
     shape = getattr(expr.parent, "shape", ())
     stringified_indices = []
     for idx, axis_size in zip_longest(expr.indices, shape):
@@ -327,11 +327,11 @@ class ArrayAxisSum(sp.Expr):
 
     @property
     def array(self) -> sp.Expr:
-        return self.args[0]  # ty: ignore[invalid-return-type]
+        return self.args[0]  # ty: ignore[invalid-explicit-return]
 
     @property
     def axis(self) -> sp.Integer | None:
-        return self.args[1]  # ty: ignore[invalid-return-type]
+        return self.args[1]  # ty: ignore[invalid-explicit-return]
 
     def _latex(self, printer: LatexPrinter, *args) -> str:
         array = printer._print(self.array)
@@ -364,7 +364,7 @@ class ArrayMultiplication(sp.Expr):
 
     @property
     def tensors(self) -> list[sp.Expr]:
-        return self.args  # ty: ignore[invalid-return-type]
+        return self.args  # ty: ignore[invalid-explicit-return]
 
     def _latex(self, printer: LatexPrinter, *args) -> str:
         tensors = map(printer._print, self.tensors)

@@ -272,7 +272,7 @@ def relativistic_breit_wigner(s, mass0, gamma0) -> sp.Expr:
     return SimpleBreitWigner(s, mass0, gamma0)
 
 
-def relativistic_breit_wigner_with_ff(  # ruff: ignore[too-many-positional-arguments]
+def relativistic_breit_wigner_with_ff(  # ruff: ignore[too-many-positional-parameters]
     s,
     mass0,
     gamma0,

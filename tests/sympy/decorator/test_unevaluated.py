@@ -51,7 +51,7 @@ def describe_unevaluated():
             class_name = "MyExpr"
 
             def evaluate(self) -> sp.Expr:
-                return self.x**self.m  # ty: ignore[invalid-return-type]
+                return self.x**self.m  # ty: ignore[invalid-explicit-return]
 
         x_expr = MyExpr(4)
         assert x_expr.x is sp.Integer(4)

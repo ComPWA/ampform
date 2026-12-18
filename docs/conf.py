@@ -142,7 +142,7 @@ autodoc_default_options = {
     "members": True,
     "undoc-members": True,
     "show-inheritance": True,
-    "special-members": ", ".join([  # ruff: ignore[static-join-to-f-string]
+    "special-members": ", ".join([  # ruff: ignore[unnecessary-str-join]
         "__call__",
     ]),
 }
