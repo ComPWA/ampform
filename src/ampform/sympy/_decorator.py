@@ -507,7 +507,7 @@ def _extract_field_values(
 def _safe_sympify(field: Field, value: dict[Field, Any]) -> dict[Field, Any]:
     if _is_sympify(field):
         try:
-            return sp.sympify(value)  # ty: ignore[invalid-return-type]
+            return sp.sympify(value)  # ty: ignore[invalid-explicit-return]
         except (sp.SympifyError, TypeError, SymPyDeprecationWarning) as exc:
             msg = (
                 f"Attribute {field.name} could not be sympified. Did you forget to mark"

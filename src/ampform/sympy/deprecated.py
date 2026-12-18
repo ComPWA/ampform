@@ -211,7 +211,7 @@ def implement_new_method(
             args = sp.sympify(args)  # ty: ignore[invalid-assignment]
             expr = UnevaluatedExpression.__new__(cls, *args)
             if evaluate:
-                return expr.evaluate()  # ty: ignore[invalid-return-type]
+                return expr.evaluate()  # ty: ignore[invalid-explicit-return]
             return expr
 
         decorated_class.__new__ = new_method  # ty: ignore[invalid-assignment]

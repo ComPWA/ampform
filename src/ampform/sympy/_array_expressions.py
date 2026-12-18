@@ -67,11 +67,11 @@ class ArrayElement(_ArrayExpr):
 
     @property
     def parent(self) -> sp.Expr:
-        return self._args[0]  # ty: ignore[invalid-return-type]
+        return self._args[0]  # ty: ignore[invalid-explicit-return]
 
     @property
     def indices(self) -> sp.Tuple:
-        return self._args[1]  # ty: ignore[invalid-return-type]
+        return self._args[1]  # ty: ignore[invalid-explicit-return]
 
 
 # required for lambdify
@@ -197,7 +197,7 @@ def normalize(i, parentsize) -> tuple[sp.Basic, sp.Basic, sp.Basic]:
             raise IndexError
 
     start, stop, step = tuple(none if i is None else i for i in (start, stop, step))
-    return start, stop, step  # ty: ignore[invalid-return-type]
+    return start, stop, step  # ty: ignore[invalid-explicit-return]
 
 
 def _print_latex_ArrayElement(  # ruff: ignore[non-lowercase-function-name]
@@ -327,11 +327,11 @@ class ArrayAxisSum(sp.Expr):
 
     @property
     def array(self) -> sp.Expr:
-        return self.args[0]  # ty: ignore[invalid-return-type]
+        return self.args[0]  # ty: ignore[invalid-explicit-return]
 
     @property
     def axis(self) -> sp.Integer | None:
-        return self.args[1]  # ty: ignore[invalid-return-type]
+        return self.args[1]  # ty: ignore[invalid-explicit-return]
 
     def _latex(self, printer: LatexPrinter, *args) -> str:
         array = printer._print(self.array)
@@ -364,7 +364,7 @@ class ArrayMultiplication(sp.Expr):
 
     @property
     def tensors(self) -> list[sp.Expr]:
-        return self.args  # ty: ignore[invalid-return-type]
+        return self.args  # ty: ignore[invalid-explicit-return]
 
     def _latex(self, printer: LatexPrinter, *args) -> str:
         tensors = map(printer._print, self.tensors)

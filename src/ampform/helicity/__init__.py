@@ -201,10 +201,10 @@ class HelicityModel:
         )
 
     def __collect_symbols(self) -> set[sp.Symbol]:
-        symbols = cast("set[sp.Symbol]", self.expression.free_symbols)
-        symbols |= set(self.kinematic_variables)
+        symbols: set[sp.Symbol] = cast("set[sp.Symbol]", self.expression.free_symbols)
+        symbols |= cast("set[sp.Symbol]", set(self.kinematic_variables))
         for expr in self.kinematic_variables.values():
-            symbols |= expr.free_symbols
+            symbols |= cast("set[sp.Symbol]", expr.free_symbols)
         return symbols
 
 

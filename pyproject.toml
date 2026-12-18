@@ -514,13 +514,13 @@ extend-ignore-names = ["describe_*"]
     "float-equality-comparison",
     "global-statement",
     "global-variable-not-assigned",
-    "invalid-argument-name",
     "lambda-assignment",
     "late-future-import",
     "magic-value-comparison",
     "mixed-case-variable-in-global-scope",
     "module-import-not-at-top-of-file",
     "non-ascii-name",
+    "non-lowercase-parameter-name",
     "non-lowercase-variable-in-function",
     "private-member-access",
     "suspicious-pickle-import",
@@ -535,9 +535,12 @@ extend-ignore-names = ["describe_*"]
 ]
 "**/docs/analyticity/riemann-sheets.ipynb" = [
     "ambiguous-variable-name",
-    "missing-f-string-syntax"
+    "possibly-missing-f-string-prefix"
 ]
-"**/docs/dynamics.ipynb" = ["reimplemented-operator", "missing-f-string-syntax"]
+"**/docs/dynamics.ipynb" = [
+    "reimplemented-operator",
+    "possibly-missing-f-string-prefix"
+]
 "benchmarks/*" = [
     "D",
     "T20",
@@ -553,8 +556,8 @@ extend-ignore-names = ["describe_*"]
 "docs/*" = [
     "assert",
     "implicit-namespace-package",
-    "invalid-function-name",
     "module-import-not-at-top-of-file",
+    "non-lowercase-function-name",
     "non-lowercase-variable-in-function",
     "print",
     "request-without-timeout",
@@ -661,7 +664,7 @@ include = [
     "tests/dynamics/test_deprecated.py",
     "tests/external/test_sympy.py",
 ]
-rules.call-non-callable = "ignore"
+rules.not-callable = "ignore"
 
 [[tool.ty.overrides]]
 include = ["src/ampform/sympy/**"]
