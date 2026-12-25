@@ -289,9 +289,9 @@ intersphinx_mapping = {
     "qrules": (f"https://qrules.readthedocs.io/{pin('qrules')}", None),
     "quadax": ("https://quadax.readthedocs.io/en/stable", None),
     "scipy": (
-        # https://github.com/ComPWA/ampform/issues/512
-        "https://scipy.github.io/devdocs",
-        None,
+        # https://github.com/scipy/docs.scipy.org/issues/102
+        "https://docs.scipy.org/doc/scipy/",
+        "https://static.scipy.org/doc/scipy/objects.inv",
     ),
     "spb": (
         f"https://sympy-plot-backends.readthedocs.io/en/v{pin('sympy-plot-backends')}",
