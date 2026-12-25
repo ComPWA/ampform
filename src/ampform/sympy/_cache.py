@@ -160,11 +160,15 @@ def _dump_to_cache_file(
 
 
 def _get_dependency_identifiers(func: Callable, dependencies: list[str]) -> list[str]:
-    dependency_identifiers = []
+    """Identify the function's package by release and its dependencies by full version.
+
+    Cached objects may not be compatible with another development version of a
+    dependency, while the cache should survive commits to the package itself.
+    """
+    identifiers = [_package_with_version(p) for p in dependencies]
     if (function_package := _get_package(func)) is not None:
-        dependency_identifiers.append(function_package)
-    dependency_identifiers.extend(dependencies)
-    return sorted(_package_with_version(p) for p in sorted(dependency_identifiers))
+        identifiers.append(_remove_dev(_package_with_version(function_package)))
+    return sorted(identifiers)
 
 
 def _get_package(func: Callable) -> str | None:
@@ -176,7 +180,7 @@ def _get_package(func: Callable) -> str | None:
 @cache
 def _package_with_version(distribution_name: str) -> str:
     try:
-        v = _remove_dev(version(distribution_name))
+        v = version(distribution_name)
     except PackageNotFoundError:
         return distribution_name
     else:
