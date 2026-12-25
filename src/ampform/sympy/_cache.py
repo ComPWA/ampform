@@ -22,7 +22,7 @@ import tempfile
 from collections import abc
 from contextlib import suppress
 from functools import cache, wraps
-from importlib.metadata import PackageNotFoundError, version
+from importlib import metadata
 from pathlib import Path
 from typing import TYPE_CHECKING, NamedTuple, overload
 
@@ -64,6 +64,10 @@ def cache_to_disk(
 
     This function works similarly to `functools.cache`, but it stores the result of the
     function to disk as a pickle file.
+
+    The cache is invalidated if the version of one of the ``dependencies`` changes,
+    including its development suffix, such as ``.dev24+g3c1b3cec``. That suffix is
+    ignored for the package that defines the function.
 
     .. tip::
 
@@ -160,11 +164,20 @@ def _dump_to_cache_file(
 
 
 def _get_dependency_identifiers(func: Callable, dependencies: list[str]) -> list[str]:
-    dependency_identifiers = []
+    """Identify the package that defines the function and its dependencies by version.
+
+    Dependencies keep their full version, because cached objects may not be compatible
+    with another development version of the package that defines them. The package that
+    defines the function is identified by its release number only, so that its cache
+    survives each commit during development.
+    """
+    identifiers = [_to_identifier(name, _get_version(name)) for name in dependencies]
     if (function_package := _get_package(func)) is not None:
-        dependency_identifiers.append(function_package)
-    dependency_identifiers.extend(dependencies)
-    return sorted(_package_with_version(p) for p in sorted(dependency_identifiers))
+        version = _get_version(function_package)
+        if version is not None:
+            version = _remove_dev(version)
+        identifiers.append(_to_identifier(function_package, version))
+    return sorted(identifiers)
 
 
 def _get_package(func: Callable) -> str | None:
@@ -173,14 +186,25 @@ def _get_package(func: Callable) -> str | None:
     return func.__module__.split(".")[0]
 
 
-@cache
-def _package_with_version(distribution_name: str) -> str:
-    try:
-        v = _remove_dev(version(distribution_name))
-    except PackageNotFoundError:
+def _to_identifier(distribution_name: str, version: str | None) -> str:
+    """Join a package name and its version, if it has one.
+
+    >>> _to_identifier("sympy", "1.14.0")
+    'sympy-1.14.0'
+    >>> _to_identifier("local_module", None)
+    'local_module'
+    """
+    if version is None:
         return distribution_name
-    else:
-        return f"{distribution_name}-{v}"
+    return f"{distribution_name}-{version}"
+
+
+@cache
+def _get_version(distribution_name: str) -> str | None:
+    try:
+        return metadata.version(distribution_name)
+    except metadata.PackageNotFoundError:
+        return None
 
 
 def _remove_dev(version: str) -> str:
