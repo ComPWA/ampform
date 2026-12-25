@@ -126,7 +126,10 @@ def describe_cache_to_disk():
         monkeypatch.setattr(_cache, "_get_cache_dir", lambda: tmp_path)
         monkeypatch.delenv("NO_CACHE", raising=False)
         versions = dict.fromkeys(["dependency", "own_package"], "0.5.1.dev6+g9b4608a83")
-        monkeypatch.setattr(_cache, "_get_version", versions.get)
+        monkeypatch.setattr(_cache, "version", versions.__getitem__)
+        monkeypatch.setattr(
+            _cache, "_package_with_version", _cache._package_with_version.__wrapped__
+        )
         call_count = 0
 
         def function():
