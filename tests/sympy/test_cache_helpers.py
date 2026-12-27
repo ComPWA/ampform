@@ -106,6 +106,43 @@ def describe_cache_to_disk():
         assert cached_function() == "result"
         assert call_count == 2
 
+    @pytest.mark.parametrize(
+        ("package", "new_version", "expected_calls"),
+        [
+            ("dependency", "0.5.1.dev6+g9b4608a83", 1),
+            ("dependency", "0.5.1.dev24+g3c1b3cec", 2),
+            ("dependency", "0.5.1", 2),
+            ("own_package", "0.5.1.dev24+g3c1b3cec", 1),
+            ("own_package", "0.5.2", 2),
+        ],
+    )
+    def it_is_invalidated_by_versions(
+        package: str,
+        new_version: str,
+        expected_calls: int,
+        tmp_path: Path,
+        monkeypatch: MonkeyPatch,
+    ):
+        monkeypatch.setattr(_cache, "_get_cache_dir", lambda: tmp_path)
+        monkeypatch.delenv("NO_CACHE", raising=False)
+        versions = dict.fromkeys(["dependency", "own_package"], "0.5.1.dev6+g9b4608a83")
+        monkeypatch.setattr(_cache, "version", versions.__getitem__)
+        monkeypatch.setattr(
+            _cache, "_package_with_version", _cache._package_with_version.__wrapped__
+        )
+        call_count = 0
+
+        def function():
+            nonlocal call_count
+            call_count += 1
+            return "result"
+
+        function.__module__ = "own_package.module"
+        cache_to_disk(dependencies=["dependency"])(function)()
+        versions[package] = new_version
+        cache_to_disk(dependencies=["dependency"])(function)()
+        assert call_count == expected_calls
+
 
 def describe_make_hashable():
     def it_ignores_set_and_dict_order():
